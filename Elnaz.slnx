@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Elnaz.Tests/Elnaz.Tests.csproj" />
+  <Project Path="Elnaz.Web/Elnaz.Web.csproj" />
+</Solution>
