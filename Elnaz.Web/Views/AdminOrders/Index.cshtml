@@ -1,0 +1,68 @@
+@using Elnaz.Web.Models.Entities
+@model List<Order>
+@{
+    ViewData["Title"] = "Manage Orders";
+    OrderStatus? selectedStatus = ViewBag.SelectedStatus;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 brand-serif mb-0">Manage Orders</h1>
+    <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-sm btn-outline-dark">&larr; Dashboard</a>
+</div>
+
+<form method="get" class="card-elnaz p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Search Order # / Customer</label>
+            <input type="text" name="search" value="@ViewBag.Search" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Order Status</label>
+            <select name="status" class="form-select">
+                <option value="">All Statuses</option>
+                @foreach (var s in Enum.GetValues<OrderStatus>())
+                {
+                    <option value="@s" selected="@(selectedStatus == s)">@s</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-rose">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+<div class="card-elnaz p-3">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Order Status</th>
+                    <th>Payment</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@o.OrderNumber</td>
+                        <td>@(o.User?.Profile?.FullName ?? o.RecipientName)</td>
+                        <td class="small">@o.CreatedAt.ToString("dd MMM yyyy, HH:mm")</td>
+                        <td class="fw-semibold">PKR @o.TotalAmount.ToString("N0")</td>
+                        <td><span class="badge badge-rose">@o.Status</span></td>
+                        <td class="small">@(o.Payment?.Status.ToString() ?? "Pending")</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@o.Id" class="btn btn-sm btn-outline-dark">Manage</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
