@@ -1,0 +1,14 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<div class="card-elnaz p-5 text-center my-5">
+    <h1 class="h2 brand-serif text-rose mb-3">Oops! Something went wrong.</h1>
+    <p class="text-muted mb-4">An unexpected error occurred while processing your request. Please try again in a moment.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="small text-muted">Reference ID: <code>@Model.RequestId</code></p>
+    }
+    <a asp-controller="Home" asp-action="Index" class="btn btn-rose">Back to Home</a>
+</div>
