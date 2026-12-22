@@ -1,0 +1,65 @@
+@model List<Elnaz.Web.Models.Entities.Review>
+@{
+    ViewData["Title"] = "Moderate Reviews";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 brand-serif mb-0">Moderate Reviews</h1>
+    <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-sm btn-outline-dark">&larr; Dashboard</a>
+</div>
+
+<div class="card-elnaz p-3">
+    @if (!Model.Any())
+    {
+        <p class="text-muted mb-0">No customer reviews yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Watch</th>
+                        <th>Customer</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Visibility</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@r.Product.Name</td>
+                            <td class="small">@(r.User?.Profile?.FullName ?? r.User?.Email)</td>
+                            <td class="text-warning">@r.Rating / 5</td>
+                            <td class="small">@r.Comment</td>
+                            <td>
+                                @if (r.IsHidden)
+                                {
+                                    <span class="badge bg-secondary">Hidden</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success-subtle text-success">Visible</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <form asp-action="ToggleHide" asp-route-id="@r.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-dark">
+                                        @(r.IsHidden ? "Show" : "Hide")
+                                    </button>
+                                </form>
+                                <form asp-action="Delete" asp-route-id="@r.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Delete this review permanently?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

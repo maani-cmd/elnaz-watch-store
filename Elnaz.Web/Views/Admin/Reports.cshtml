@@ -1,0 +1,125 @@
+@model Elnaz.Web.ViewModels.AdminReportsViewModel
+@{
+    ViewData["Title"] = "Sales & Order Reports";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 brand-serif mb-0">Sales &amp; Order Reports</h1>
+    <a asp-action="Dashboard" class="btn btn-sm btn-outline-dark">&larr; Dashboard</a>
+</div>
+
+<form method="get" asp-action="Reports" class="card-elnaz p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Start Date</label>
+            <input type="date" name="startDate" value="@Model.StartDate.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">End Date</label>
+            <input type="date" name="endDate" value="@Model.EndDate.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-rose">Filter Date Range</button>
+        </div>
+    </div>
+</form>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card-elnaz p-4 h-100">
+            <h2 class="h5 brand-serif mb-3">Sales by Date Range</h2>
+            @if (!Model.SalesByDate.Any())
+            {
+                <p class="text-muted mb-0">No non-cancelled orders in this date range.</p>
+            }
+            else
+            {
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Orders</th>
+                            <th>Revenue (PKR)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.SalesByDate)
+                        {
+                            <tr>
+                                <td>@row.Date.ToString("dd MMM yyyy")</td>
+                                <td>@row.OrderCount</td>
+                                <td class="fw-semibold">PKR @row.Revenue.ToString("N0")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card-elnaz p-4 h-100">
+            <h2 class="h5 brand-serif mb-3">Order Status Summary</h2>
+            @if (!Model.OrderStatusSummary.Any())
+            {
+                <p class="text-muted mb-0">No orders yet.</p>
+            }
+            else
+            {
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Count</th>
+                            <th>Total Value (PKR)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.OrderStatusSummary)
+                        {
+                            <tr>
+                                <td><span class="badge badge-rose">@row.Status</span></td>
+                                <td>@row.Count</td>
+                                <td class="fw-semibold">PKR @row.TotalValue.ToString("N0")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card-elnaz p-4">
+            <h2 class="h5 brand-serif mb-3">Product-Wise Sales</h2>
+            @if (!Model.ProductSales.Any())
+            {
+                <p class="text-muted mb-0">No product sales recorded yet.</p>
+            }
+            else
+            {
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Watch</th>
+                            <th>SKU</th>
+                            <th>Units Sold</th>
+                            <th>Revenue (PKR)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.ProductSales)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@row.ProductName</td>
+                                <td class="small text-muted">@row.SKU</td>
+                                <td>@row.UnitsSold</td>
+                                <td class="fw-semibold text-rose">PKR @row.Revenue.ToString("N0")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,97 @@
+@model Elnaz.Web.Services.DashboardStats
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h2 brand-serif mb-1">Admin Dashboard</h1>
+        <p class="text-muted small mb-0">Elnaz store overview &amp; quick management</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="AdminProducts" asp-action="Index" class="btn btn-sm btn-rose">Manage Watches</a>
+        <a asp-controller="AdminCategories" asp-action="Index" class="btn btn-sm btn-outline-dark">Manage Categories</a>
+        <a asp-controller="AdminOrders" asp-action="Index" class="btn btn-sm btn-outline-dark">Manage Orders</a>
+        <a asp-controller="Admin" asp-action="Customers" class="btn btn-sm btn-outline-dark">Customers</a>
+        <a asp-controller="AdminReviews" asp-action="Index" class="btn btn-sm btn-outline-dark">Reviews</a>
+        <a asp-controller="Admin" asp-action="Reports" class="btn btn-sm btn-outline-rose">Reports</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg">
+        <div class="card-elnaz p-3">
+            <div class="small text-muted">Customers</div>
+            <div class="h3 fw-bold mb-0">@Model.TotalCustomers</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card-elnaz p-3">
+            <div class="small text-muted">Watches</div>
+            <div class="h3 fw-bold mb-0">@Model.TotalProducts</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card-elnaz p-3">
+            <div class="small text-muted">Total Orders</div>
+            <div class="h3 fw-bold mb-0">@Model.TotalOrders</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card-elnaz p-3">
+            <div class="small text-muted">Pending Orders</div>
+            <div class="h3 fw-bold text-warning mb-0">@Model.PendingOrders</div>
+        </div>
+    </div>
+    <div class="col-12 col-lg">
+        <div class="card-elnaz p-3">
+            <div class="small text-muted">Total Sales (Active)</div>
+            <div class="h4 fw-bold text-rose mb-0">PKR @Model.TotalSales.ToString("N0")</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-elnaz p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 brand-serif mb-0">Recent Orders</h2>
+        <a asp-controller="AdminOrders" asp-action="Index" class="small text-rose fw-semibold">View All &rarr;</a>
+    </div>
+
+    @if (!Model.RecentOrders.Any())
+    {
+        <p class="text-muted mb-0">No orders placed yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td class="fw-bold">@o.OrderNumber</td>
+                            <td>@(o.User?.Profile?.FullName ?? o.RecipientName)</td>
+                            <td class="small">@o.CreatedAt.ToString("dd MMM yyyy")</td>
+                            <td>PKR @o.TotalAmount.ToString("N0")</td>
+                            <td><span class="badge badge-rose">@o.Status</span></td>
+                            <td>
+                                <a asp-controller="AdminOrders" asp-action="Details" asp-route-id="@o.Id"
+                                   class="btn btn-sm btn-outline-dark">Manage</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
