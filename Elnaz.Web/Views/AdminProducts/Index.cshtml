@@ -1,0 +1,65 @@
+@model List<Elnaz.Web.Models.Entities.Product>
+@{
+    ViewData["Title"] = "Manage Watches";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 brand-serif mb-0">Manage Watches</h1>
+    <div class="d-flex gap-2">
+        <a asp-action="Create" class="btn btn-rose btn-sm">+ Add Watch</a>
+        <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-dark btn-sm">Dashboard</a>
+    </div>
+</div>
+
+<div class="card-elnaz p-3">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Watch</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Price (PKR)</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="/images/product/@p.Id" alt="@p.Name"
+                                     style="width: 44px; height: 44px; object-fit: cover;" class="rounded border" />
+                                <span class="fw-semibold">@p.Name</span>
+                            </div>
+                        </td>
+                        <td class="small text-muted">@p.SKU</td>
+                        <td>@p.Category?.Name</td>
+                        <td>PKR @p.Price.ToString("N0")</td>
+                        <td>@p.Stock</td>
+                        <td>
+                            @if (p.IsActive)
+                            {
+                                <span class="badge bg-success-subtle text-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary-subtle text-secondary">Inactive</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-dark">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete or deactivate this watch?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
