@@ -1,0 +1,90 @@
+@model Elnaz.Web.ViewModels.CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1 class="h2 brand-serif mb-4">Checkout</h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card-elnaz p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 brand-serif mb-0">1. Select Delivery Address</h2>
+                <a asp-controller="Profile" asp-action="AddAddress" class="btn btn-sm btn-outline-rose">+ Add New Address</a>
+            </div>
+
+            @if (!Model.Addresses.Any())
+            {
+                <div class="alert alert-warning mb-0">
+                    You need a delivery address before placing an order.
+                    <a asp-controller="Profile" asp-action="AddAddress" class="fw-bold">Add an address now</a>.
+                </div>
+            }
+            else
+            {
+                <form asp-action="PlaceOrder" method="post" id="checkoutForm">
+                    <div class="vstack gap-3 mb-4">
+                        @foreach (var addr in Model.Addresses)
+                        {
+                            <label class="border rounded p-3 d-flex gap-3 align-items-start" style="cursor: pointer;">
+                                <input type="radio" name="SelectedAddressId" value="@addr.Id"
+                                       class="form-check-input mt-1" checked="@(Model.SelectedAddressId == addr.Id)" required />
+                                <div>
+                                    <div class="fw-bold">@addr.Label &mdash; @addr.RecipientName</div>
+                                    <div class="small text-muted">@addr.Phone</div>
+                                    <div class="small">
+                                        @addr.AddressLine1
+                                        @if (!string.IsNullOrWhiteSpace(addr.AddressLine2))
+                                        {
+                                            <span>, @addr.AddressLine2</span>
+                                        }
+                                        , @addr.City, @addr.Province @addr.PostalCode
+                                    </div>
+                                </div>
+                            </label>
+                        }
+                    </div>
+
+                    <h2 class="h5 brand-serif mb-3">2. Payment Method</h2>
+                    <div class="border rounded p-3 bg-ivory-alt mb-4">
+                        <div class="fw-bold">Cash on Delivery (COD)</div>
+                        <div class="small text-muted">
+                            Pay in PKR cash when your Elnaz parcel arrives at your doorstep. We never collect card details.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-rose btn-lg w-100">Confirm &amp; Place Order</button>
+                </form>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card-elnaz p-4">
+            <h2 class="h5 brand-serif mb-3">Order Summary</h2>
+            <div class="vstack gap-2 mb-3">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="d-flex justify-content-between small">
+                        <span>@item.Product.Name &times; @item.Quantity</span>
+                        <span>PKR @((item.Product.Price * item.Quantity).ToString("N0"))</span>
+                    </div>
+                }
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between mb-2">
+                <span>Subtotal</span>
+                <span>PKR @Model.Totals.Subtotal.ToString("N0")</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span>Delivery Fee</span>
+                <span>@(Model.Totals.DeliveryFee == 0 ? "Free" : $"PKR {Model.Totals.DeliveryFee:N0}")</span>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between h5 fw-bold">
+                <span>Final Payable (COD)</span>
+                <span class="text-rose">PKR @Model.Totals.Total.ToString("N0")</span>
+            </div>
+        </div>
+    </div>
+</div>

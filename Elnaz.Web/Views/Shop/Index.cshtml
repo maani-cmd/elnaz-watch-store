@@ -1,0 +1,87 @@
+@model Elnaz.Web.ViewModels.ShopIndexViewModel
+@{
+    ViewData["Title"] = "Watch Collection";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h1 class="h2 brand-serif mb-1">Elnaz Watch Collection</h1>
+        <p class="text-muted small mb-0">Showing @Model.Products.Count timepiece(s)</p>
+    </div>
+</div>
+
+<form method="get" asp-action="Index" class="card-elnaz p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Search by Name or SKU</label>
+            <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="e.g. Noor, Pearl, ELN-..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Category</label>
+            <select name="categoryId" class="form-select">
+                <option value="">All Categories</option>
+                @foreach (var cat in Model.Categories)
+                {
+                    <option value="@cat.Id" selected="@(Model.CategoryId == cat.Id)">@cat.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Sort By</label>
+            <select name="sortBy" class="form-select">
+                <option value="" selected="@(string.IsNullOrEmpty(Model.SortBy))">Name (A-Z)</option>
+                <option value="price_asc" selected="@(Model.SortBy == "price_asc")">Price: Low to High</option>
+                <option value="price_desc" selected="@(Model.SortBy == "price_desc")">Price: High to Low</option>
+                <option value="newest" selected="@(Model.SortBy == "newest")">Newest Arrivals</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-rose w-100">Apply</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Products.Any())
+{
+    <div class="card-elnaz p-5 text-center">
+        <p class="lead mb-3">No watches matched your search criteria.</p>
+        <a asp-action="Index" class="btn btn-rose">View All Watches</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var watch in Model.Products)
+        {
+            <div class="col-sm-6 col-lg-3">
+                <div class="watch-card h-100 d-flex flex-column">
+                    <a asp-action="Details" asp-route-id="@watch.Id" class="watch-img-box">
+                        <img src="/images/product/@watch.Id" alt="@watch.Name" loading="lazy" />
+                    </a>
+                    <div class="p-3 d-flex flex-column flex-grow-1">
+                        <div class="small text-muted mb-1">@watch.Category?.Name &bull; @watch.DialColour</div>
+                        <h2 class="h6 fw-bold mb-1">
+                            <a asp-action="Details" asp-route-id="@watch.Id" class="text-dark text-decoration-none">@watch.Name</a>
+                        </h2>
+                        <div class="fw-bold text-rose mb-2">PKR @watch.Price.ToString("N0")</div>
+                        <div class="small text-muted mb-3">
+                            @watch.StrapMaterial &bull; @watch.CaseSizeMm mm
+                        </div>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            @if (watch.Stock > 0)
+                            {
+                                <span class="badge bg-success-subtle text-success">In Stock (@watch.Stock)</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary-subtle text-secondary">Out of Stock</span>
+                            }
+                            <a asp-action="Details" asp-route-id="@watch.Id" class="btn btn-sm btn-outline-dark">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

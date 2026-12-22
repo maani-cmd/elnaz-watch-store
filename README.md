@@ -67,7 +67,14 @@ dotnet test Elnaz.slnx
 | `Admin__Password` | Seeded Admin login password |
 | `MSSQL_SA_PASSWORD` | SQL Server SA password for Docker Compose |
 
-## GitHub Actions CI/CD & Azure Deployment
+## GitHub Actions CI/CD (Docker Hub + Optional Azure Deployment)
 - **PRs & Pushes to `main`:** Restores, builds, runs xUnit tests, uploads test results, and builds the Docker image.
-- **Pushes to `main`:** Pushes the Docker image to `ghcr.io/<owner>/<repo>:latest` and `:<sha>`, and uploads an idempotent EF Core migration SQL script artifact (`ef-migrations-sql`).
+- **Pushes to `main`:** Logs in to **Docker Hub**, pushes `<DOCKERHUB_USERNAME>/elnaz-web:latest` and `<DOCKERHUB_USERNAME>/elnaz-web:<sha>`, and uploads an idempotent EF Core migration SQL script artifact (`ef-migrations-sql`).
+- **Required GitHub Secrets for Docker Hub:**
+  - `DOCKERHUB_USERNAME`: Your Docker Hub username
+  - `DOCKERHUB_TOKEN`: A Docker Hub Personal Access Token (with Read & Write permissions)
+- **Pull & Run Latest Image from Docker Hub:**
+  ```powershell
+  docker pull <your-dockerhub-username>/elnaz-web:latest
+  ```
 - **Production Deploy (`deploy` job):** Runs only when GitHub repository variable `DEPLOY_ENABLED` is `'true'` and requires manual approval in the `production` environment. Uses `AZURE_WEBAPP_NAME` and secret `AZURE_WEBAPP_PUBLISH_PROFILE`, then verifies `/health` returns HTTP `200`.

@@ -1,0 +1,90 @@
+@model Elnaz.Web.ViewModels.CartIndexViewModel
+@{
+    ViewData["Title"] = "Shopping Bag";
+}
+
+<h1 class="h2 brand-serif mb-4">Your Shopping Bag</h1>
+
+@if (!Model.Cart.Items.Any())
+{
+    <div class="card-elnaz p-5 text-center">
+        <p class="lead mb-3">Your shopping bag is currently empty.</p>
+        <a asp-controller="Shop" asp-action="Index" class="btn btn-rose">Browse Watches</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card-elnaz p-3">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Watch</th>
+                                <th>Price</th>
+                                <th style="width: 170px;">Quantity</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Cart.Items)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="/images/product/@item.ProductId" alt="@item.Product.Name"
+                                                 style="width: 56px; height: 56px; object-fit: cover;" class="rounded border" />
+                                            <div>
+                                                <a asp-controller="Shop" asp-action="Details" asp-route-id="@item.ProductId"
+                                                   class="fw-semibold text-dark text-decoration-none">@item.Product.Name</a>
+                                                <div class="small text-muted">Stock: @item.Product.Stock</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>PKR @item.Product.Price.ToString("N0")</td>
+                                    <td>
+                                        <form asp-action="UpdateQuantity" method="post" class="d-flex gap-1">
+                                            <input type="hidden" name="cartItemId" value="@item.Id" />
+                                            <input type="number" name="quantity" value="@item.Quantity" min="1" max="@item.Product.Stock"
+                                                   class="form-control form-control-sm" />
+                                            <button type="submit" class="btn btn-sm btn-outline-dark">Update</button>
+                                        </form>
+                                    </td>
+                                    <td class="fw-semibold">PKR @((item.Product.Price * item.Quantity).ToString("N0"))</td>
+                                    <td>
+                                        <form asp-action="Remove" method="post">
+                                            <input type="hidden" name="cartItemId" value="@item.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card-elnaz p-4">
+                <h2 class="h5 brand-serif mb-3">Order Summary</h2>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <span>PKR @Model.Totals.Subtotal.ToString("N0")</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Delivery Fee</span>
+                    <span>@(Model.Totals.DeliveryFee == 0 ? "Free" : $"PKR {Model.Totals.DeliveryFee:N0}")</span>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-between fw-bold h5 mb-4">
+                    <span>Total</span>
+                    <span class="text-rose">PKR @Model.Totals.Total.ToString("N0")</span>
+                </div>
+                <a asp-controller="Checkout" asp-action="Index" class="btn btn-rose w-100 py-2">Proceed to Checkout</a>
+            </div>
+        </div>
+    </div>
+}

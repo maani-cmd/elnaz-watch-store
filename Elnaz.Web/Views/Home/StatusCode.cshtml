@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Page Not Found";
+    var code = ViewBag.StatusCode ?? 404;
+}
+
+<div class="card-elnaz p-5 text-center my-5">
+    <h1 class="display-4 brand-serif text-rose">@code</h1>
+    <p class="lead mb-4">We could not find the page you were looking for.</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-rose">Return to Elnaz Home</a>
+</div>

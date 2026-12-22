@@ -1,0 +1,50 @@
+@model List<Elnaz.Web.Models.Entities.Order>
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<h1 class="h2 brand-serif mb-4">My Orders</h1>
+
+@if (!Model.Any())
+{
+    <div class="card-elnaz p-5 text-center">
+        <p class="lead mb-3">You have not placed any orders yet.</p>
+        <a asp-controller="Shop" asp-action="Index" class="btn btn-rose">Start Shopping</a>
+    </div>
+}
+else
+{
+    <div class="card-elnaz p-3">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Total (PKR)</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@order.OrderNumber</td>
+                            <td class="small">@order.CreatedAt.ToString("dd MMM yyyy, HH:mm")</td>
+                            <td>@order.Items.Sum(i => i.Quantity)</td>
+                            <td class="fw-semibold">PKR @order.TotalAmount.ToString("N0")</td>
+                            <td><span class="badge badge-rose">@order.Status</span></td>
+                            <td class="small">@(order.Payment?.Status.ToString() ?? "Pending") (COD)</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-sm btn-outline-dark">Track / Details</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

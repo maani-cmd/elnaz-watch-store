@@ -1,0 +1,43 @@
+@model List<Elnaz.Web.ViewModels.AdminCustomerRowViewModel>
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 brand-serif mb-0">Registered Customers</h1>
+    <a asp-action="Dashboard" class="btn btn-sm btn-outline-dark">&larr; Dashboard</a>
+</div>
+
+<div class="card-elnaz p-3">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Orders</th>
+                    <th>Total Spent (PKR)</th>
+                    <th>Joined</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@c.FullName</td>
+                        <td>@c.Email</td>
+                        <td class="small">@c.Phone</td>
+                        <td>@c.OrderCount</td>
+                        <td>PKR @c.TotalSpent.ToString("N0")</td>
+                        <td class="small">@c.CreatedAt.ToString("dd MMM yyyy")</td>
+                        <td>
+                            <a asp-action="CustomerOrders" asp-route-id="@c.Id" class="btn btn-sm btn-outline-dark">Order History</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
