@@ -1,0 +1,91 @@
+@model Elnaz.Web.ViewModels.ProfileDashboardViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 brand-serif mb-1">My Profile</h1>
+        <p class="text-muted small mb-0">@Model.Email</p>
+    </div>
+    <a asp-action="ChangePassword" class="btn btn-outline-dark btn-sm">Change Password</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card-elnaz p-4">
+            <h2 class="h5 brand-serif mb-3">Personal &amp; Contact Details</h2>
+            <form asp-action="UpdateProfile" method="post">
+                <div class="mb-3">
+                    <label asp-for="Profile.FullName" class="form-label"></label>
+                    <input asp-for="Profile.FullName" name="FullName" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Profile.PhoneNumber" class="form-label"></label>
+                    <input asp-for="Profile.PhoneNumber" name="PhoneNumber" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Profile.SecondaryPhone" class="form-label"></label>
+                    <input asp-for="Profile.SecondaryPhone" name="SecondaryPhone" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-rose">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card-elnaz p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 brand-serif mb-0">Delivery Addresses</h2>
+                <a asp-action="AddAddress" class="btn btn-sm btn-rose">+ Add Address</a>
+            </div>
+
+            @if (!Model.Addresses.Any())
+            {
+                <p class="text-muted mb-0">You have not added any delivery addresses yet.</p>
+            }
+            else
+            {
+                <div class="row g-3">
+                    @foreach (var addr in Model.Addresses)
+                    {
+                        <div class="col-md-6">
+                            <div class="border rounded p-3 h-100 @(addr.IsDefault ? "border-danger bg-ivory-alt" : "")">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-bold">@addr.Label</span>
+                                    @if (addr.IsDefault)
+                                    {
+                                        <span class="badge badge-rose">Default</span>
+                                    }
+                                </div>
+                                <div class="small fw-semibold">@addr.RecipientName</div>
+                                <div class="small text-muted">@addr.Phone</div>
+                                <div class="small mt-1">
+                                    @addr.AddressLine1
+                                    @if (!string.IsNullOrWhiteSpace(addr.AddressLine2))
+                                    {
+                                        <span>, @addr.AddressLine2</span>
+                                    }
+                                    <br />@addr.City, @addr.Province @addr.PostalCode
+                                </div>
+                                <div class="mt-3 d-flex flex-wrap gap-2">
+                                    <a asp-action="EditAddress" asp-route-id="@addr.Id" class="btn btn-sm btn-outline-dark">Edit</a>
+                                    @if (!addr.IsDefault)
+                                    {
+                                        <form asp-action="SetDefaultAddress" asp-route-id="@addr.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-outline-rose">Set Default</button>
+                                        </form>
+                                    }
+                                    <form asp-action="DeleteAddress" asp-route-id="@addr.Id" method="post" class="d-inline"
+                                          onsubmit="return confirm('Remove this address?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
