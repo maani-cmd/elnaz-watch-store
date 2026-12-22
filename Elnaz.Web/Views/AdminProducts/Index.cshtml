@@ -31,7 +31,7 @@
                     <tr>
                         <td>
                             <div class="d-flex align-items-center gap-2">
-                                <img src="/images/product/@p.Id" alt="@p.Name"
+                                <img src="/images/product/@p.Id?v=@(p.Image?.UpdatedAt.Ticks ?? 0)" alt="@p.Name"
                                      style="width: 44px; height: 44px; object-fit: cover;" class="rounded border" />
                                 <span class="fw-semibold">@p.Name</span>
                             </div>

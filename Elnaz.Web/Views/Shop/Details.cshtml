@@ -17,7 +17,7 @@
     <div class="row g-4 align-items-start">
         <div class="col-md-5">
             <div class="watch-img-box rounded border">
-                <img src="/images/product/@p.Id" alt="@p.Name" />
+                <img src="/images/product/@p.Id?v=@(p.Image?.UpdatedAt.Ticks ?? 0)" alt="@p.Name" />
             </div>
         </div>
         <div class="col-md-7">

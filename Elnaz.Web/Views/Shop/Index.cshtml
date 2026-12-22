@@ -57,7 +57,7 @@ else
             <div class="col-sm-6 col-lg-3">
                 <div class="watch-card h-100 d-flex flex-column">
                     <a asp-action="Details" asp-route-id="@watch.Id" class="watch-img-box">
-                        <img src="/images/product/@watch.Id" alt="@watch.Name" loading="lazy" />
+                        <img src="/images/product/@watch.Id?v=@(watch.Image?.UpdatedAt.Ticks ?? 0)" alt="@watch.Name" loading="lazy" />
                     </a>
                     <div class="p-3 d-flex flex-column flex-grow-1">
                         <div class="small text-muted mb-1">@watch.Category?.Name &bull; @watch.DialColour</div>
